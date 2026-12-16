@@ -223,21 +223,84 @@ function theme_urcourses_default_show_status_hint() {
     return ($canviewhidden && $isoncourseviewpage && ($userisediting || $coursehidden));
 }
 
+/**
+ * This displays the hint box at the top of a course.
+ * If the course is visible, this box only displays in Edit mode.
+ * It displays the status of:
+ *   - course dates
+ *   - course availability
+ *   - course BANNER enrollment
+ *   - course Zoom Channel published state, if there is a Zoom Channel
+ * If all four conditions are good, the display box is green; amber otherwise
+*/
 function theme_urcourses_default_get_status_hint() {
-    global $COURSE, $OUTPUT;
+    global $COURSE, $OUTPUT, $PAGE;
 
-    $timestatus = theme_urcourses_default_get_course_time_status($COURSE->startdate, $COURSE->enddate);
+		// initialize strings and icon states
+		$icon_none = "minus";
+		$icon_check = "check";
+    $timestatus_icon = $enrollment_icon = $availability_icon = $zoomstatus_icon = "fa-{$icon_none}-square";
+		$green_light = 0; // counter used for green status background
+		$green_status = 0;
+    $availability_msg = '';
+    $availability_button_msg = '';
+		$zoomstatus_msg = '';
+		$zoompublish_btn = '';
+		$zoomstatus_link = '';
     $timestatus_msg = '';
-    if ($timestatus === 'ongoing') {
-        $timestatus_msg = get_string('timestatus_current', 'theme_urcourses_default');
+    $enrollment_msg = '';
+
+		// check for a Zoom Video channel, and the permissions of the person viewing the hint box
+		// displays the Zoom channel's status, but will only display the button if the person is allowed to publish it
+		$zoomapi = new \mod_zoomvideo\api();
+		$channelid = \mod_zoomvideo\embed_manager::get_course_channel_id($COURSE->id);
+		$channelinfo = $zoomapi->get_channel_info($channelid);
+		$COURSE->zoomstatus = $channelinfo['status'];
+
+		$context = \context_course::instance($COURSE->id);
+		$canpublish = has_capability('mod/zoomvideo:publishcoursechannel', $context);
+		
+		if ($canpublish && $channelinfo !== false) {
+				if ($channelinfo['status'] == 'DRAFT') {
+						$nodetext = get_string('publishzoomchannel', 'mod_zoomvideo');
+						
+						$zoomstatus_msg = get_string('channelnotpublished', 'zoomvideo');
+						$zoompublish_btn = get_string('publishzoomchannel', 'zoomvideo');
+		
+						$linkparams = [
+								'courseid' => $COURSE->id,
+								'redirect' => $PAGE->url->out_as_local_url(),
+								'action' => 1,
+								'sesskey'  => sesskey()
+						];
+						$zoomstatus_link = new \moodle_url('/mod/zoomvideo/publish.php', $linkparams);
+						$zoomstatus_link = $zoomstatus_link->out(false);
+				}
+		}
+    if($COURSE->zoomstatus) {
+    	if($COURSE->zoomstatus == 'PUBLISH') {
+				$zoomstatus_icon = "fa-check-square";
+				$green_light++;
+				$zoomstatus_msg = get_string('channelispublished', 'zoomvideo');
+			}
     }
-    else if ($timestatus === 'current') {
-        if ($COURSE->enddate == 0) {
-            $timestatus_msg = get_string('timestatus_current_noenddate', 'theme_urcourses_default');
-        }
-        else {
-            $timestatus_msg = get_string('timestatus_current', 'theme_urcourses_default');
-        }
+
+		// check for course dates, set messages for past, current, and future dates
+    $timestatus = theme_urcourses_default_get_course_time_status($COURSE->startdate, $COURSE->enddate);
+    if($timestatus === 'current' || $timestatus === 'ongoing') {
+    	$timestatus_icon = "fa-{$icon_check}-square";
+    	$green_light++;
+			if ($timestatus === 'ongoing') {
+					$timestatus_msg = get_string('timestatus_current', 'theme_urcourses_default');
+			}
+			else if ($timestatus === 'current') {
+					if ($COURSE->enddate == 0) {
+							$timestatus_msg = get_string('timestatus_current_noenddate', 'theme_urcourses_default');
+					}
+					else {
+							$timestatus_msg = get_string('timestatus_current', 'theme_urcourses_default');
+					}
+			}
     }
     else if ($timestatus === 'past' && $COURSE->enddate != 0) {
         $str_enddate = date('F j, Y', $COURSE->enddate);
@@ -248,26 +311,22 @@ function theme_urcourses_default_get_status_hint() {
         $timestatus_msg = get_string('timestatus_future', 'theme_urcourses_default', $str_startdate);
     }
 
+		// check for banner enrollment
     $enrollment = theme_urcourses_default_get_course_enrollment($COURSE->id);
-    $enrollment_msg = '';
+    // $enrollment = 1; // test data
     if (empty($enrollment)) {
         $enrollment_msg = get_string('noenrollment', 'theme_urcourses_default');
     }
     else {
         $enrollment_msg = get_string('hasenrollment', 'theme_urcourses_default', $enrollment['name']);
+        $enrollment_icon = "fa-{$icon_check}-square";
+				$green_light++;
     }
 
-    $availability_button_msg = '';
+		// check to see if the course is available to students
     if ($COURSE->visible) {
-        $availability_button_msg = get_string('hidecourse', 'theme_urcourses_default');
-    }
-    else {
-        $availability_button_msg = get_string('showcourse', 'theme_urcourses_default');
-    }
-
-
-    $availability_msg = '';
-    if ($COURSE->visible) {
+        $availability_icon = "fa-{$icon_check}-square";
+				$green_light++;
         if (empty($enrollment)) {
             $availability_msg = get_string('visible_noenrollment', 'theme_urcourses_default');
         }
@@ -282,6 +341,14 @@ function theme_urcourses_default_get_status_hint() {
         else {
             $availability_msg = get_string('notvisible', 'theme_urcourses_default');
         }
+    }
+    
+		// create the SHOW/HIDE COURSE button
+    if ($COURSE->visible) {
+        $availability_button_msg = get_string('hidecourse', 'theme_urcourses_default');
+    }
+    else {
+        $availability_button_msg = get_string('showcourse', 'theme_urcourses_default');
     }
 
     if (empty($enrollment)) {
@@ -302,15 +369,28 @@ function theme_urcourses_default_get_status_hint() {
             'confirmbutton' => get_string('confirmbutton', 'theme_urcourses_default')
         );
     }
+    
+    // use the counter results to pass the conditional to the mustache
+		if($green_light >= 4) {
+			$green_status = 1;
+		}
 
     $data = new \stdClass();
     $data->timestatus_msg = $timestatus_msg;
+    $data->timestatus_icon = $timestatus_icon;
     $data->enrollment_msg = $enrollment_msg;
+    $data->enrollment_icon = $enrollment_icon;
     $data->availability_msg = $availability_msg;
+    $data->availability_icon = $availability_icon;
     $data->availability_button_msg = $availability_button_msg;
+    $data->zoomstatus_msg = $zoomstatus_msg;
+    $data->zoompublish_btn = $zoompublish_btn;
+    $data->zoomstatus_icon = $zoomstatus_icon;
+    $data->zoomstatus_link = $zoomstatus_link;
     $data->courseid = $COURSE->id;
     $data->visible = $COURSE->visible;
     $data->modalstrings = $modalstrings;
+    $data->green_status = $green_status;
 
     return $OUTPUT->render_from_template('theme_urcourses_default/course-hint-status', $data);
 }
