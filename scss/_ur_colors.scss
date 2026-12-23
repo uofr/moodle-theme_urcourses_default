@@ -1,0 +1,476 @@
+
+:root {
+	/* Primary branding colours */
+	--ur_primary_green: rgb(2, 71, 49);
+	--ur_primary_gold: rgb(253, 200, 57);
+	--ur_primary_black: rgb(0, 0, 0);
+
+	/* Secondary palette */
+	/* dark */
+	--ur_370: rgb(101, 141, 27);
+	--ur_3025: rgb(0, 79, 113);
+	--ur_2617: rgb(71, 10, 104);
+	--ur_229: rgb(103, 33, 70);
+	--ur_188: rgb(118, 25, 47);
+	--ur_153: rgb(190, 106, 20);
+
+	/* midtones */
+	--ur_347: rgb(0, 154, 68);
+	--ur_blue: rgb(0, 133, 202);
+	--ur_2603: rgb(112, 32, 130);
+	--ur_234: rgb(162, 0, 103);
+	--ur_186: rgb(200, 16, 46);
+	--ur_716: rgb(234, 118, 0);
+
+	/* light */
+	--ur_360: rgb(108, 194, 74);
+	--ur_312: rgb(0, 169, 206);
+	--ur_272: rgb(116, 116, 193);
+	--ur_2395: rgb(200, 0, 161);
+	--ur_198: rgb(223, 70, 97);
+	--ur_124: rgb(234, 170, 0);
+
+    --ur_primary_gold_50: #d5b942;
+  --ur_primary_black_25: rgba(0, 0, 0, 0.25);
+  --ur_279: #0072ce;         /* UR Blue Mid */
+  --ur_186: #c8102e;         /* UR Red Mid */
+  --ur_268: #582c83;         /* UR Violet Dark */
+  --ur_122: #ffc72c;         /* UR Yellow Mid */
+}
+
+/* type colours */
+.ur_green {
+	color: var(--ur_primary_green);
+}
+.ur_gold {
+	color: var(--ur_primary_gold);
+}
+.ur_black {
+	color: var(--ur_primary_black);
+}
+
+
+/* Text Colors */
+.ur_green {
+  color: var(--ur_primary_green);
+}
+
+.ur_gold_50 {
+  color: var(--ur_primary_gold_50);
+}
+
+.ur_black_25 {
+  color: var(--ur_primary_black_25);
+}
+
+.ur_green_lt_50 {
+  color: var(--ur_360);
+}
+
+.ur_blue_mid {
+  color: var(--ur_279);
+}
+
+.ur_red_mid_75 {
+  color: var(--ur_186);
+}
+
+.ur_violet_dk {
+  color: var(--ur_268);
+}
+
+.ur_yellow_mid_50 {
+  color: var(--ur_122);
+}
+
+
+/* background colours */
+.primary_green {
+	background-color: var(--ur_primary_green);
+}
+.primary_green_25 {
+	background-color: color-mix(in srgb, var(--ur_primary_green) 25%, white);
+}
+.primary_green_50 {
+	background-color: color-mix(in srgb, var(--ur_primary_green) 50%, white);
+}
+.primary_green_75 {
+	background-color: color-mix(in srgb, var(--ur_primary_green) 75%, white);
+}
+.primary_gold {
+	background-color: var(--ur_primary_gold);
+}
+.primary_gold_25 {
+	background-color: color-mix(in srgb, var(--ur_primary_gold) 25%, white);
+}
+.primary_gold_50 {
+	background-color: color-mix(in srgb, var(--ur_primary_gold) 50%, white);
+}
+.primary_gold_75 {
+	background-color: color-mix(in srgb, var(--ur_primary_gold) 75%, white);
+}
+.primary_black {
+	background-color: var(--ur_primary_black);
+}
+.primary_black_25 {
+	background-color: color-mix(in srgb, var(--ur_primary_black) 25%, white);
+}
+.primary_black_50 {
+	background-color: color-mix(in srgb, var(--ur_primary_black) 50%, white);
+}
+.primary_black_75 {
+	background-color: color-mix(in srgb, var(--ur_primary_black) 75%, white);
+}
+.secondary_green_dk {
+	background-color: var(--ur_370);
+}
+.secondary_green_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_370) 25%, white);
+}
+.secondary_green_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_370) 50%, white);
+}
+.secondary_green_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_370) 75%, white);
+}
+.secondary_green_mid {
+	background-color: var(--ur_347);
+}
+.secondary_green_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_347) 25%, white);
+}
+.secondary_green_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_347) 50%, white);
+}
+.secondary_green_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_347) 75%, white);
+}
+.secondary_green_lt {
+	background-color: var(--ur_360);
+}
+.secondary_green_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_360) 25%, white);
+}
+.secondary_green_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_360) 50%, white);
+}
+.secondary_green_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_360) 75%, white);
+}
+.secondary_blue_dk {
+	background-color: var(--ur_3025);
+}
+.secondary_blue_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_3025) 25%, white);
+}
+.secondary_blue_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_3025) 50%, white);
+}
+.secondary_blue_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_3025) 75%, white);
+}
+.secondary_blue_mid {
+	background-color: var(--ur_blue);
+}
+.secondary_blue_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_blue) 25%, white);
+}
+.secondary_blue_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_blue) 50%, white);
+}
+.secondary_blue_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_blue) 75%, white);
+}
+.secondary_blue_lt {
+	background-color: var(--ur_312);
+}
+.secondary_blue_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_312) 25%, white);
+}
+.secondary_blue_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_312) 50%, white);
+}
+.secondary_blue_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_312) 75%, white);
+}
+.secondary_violet_dk {
+	background-color: var(--ur_2617);
+}
+.secondary_violet_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_2617) 25%, white);
+}
+.secondary_violet_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_2617) 50%, white);
+}
+.secondary_violet_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_2617) 75%, white);
+}
+.secondary_violet_mid {
+	background-color: var(--ur_2603);
+}
+.secondary_violet_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_2603) 25%, white);
+}
+.secondary_violet_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_2603) 50%, white);
+}
+.secondary_violet_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_2603) 75%, white);
+}
+.secondary_violet_lt {
+	background-color: var(--ur_272);
+}
+.secondary_violet_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_272) 25%, white);
+}
+.secondary_violet_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_272) 50%, white);
+}
+.secondary_violet_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_272) 75%, white);
+}
+.secondary_pink_dk {
+	background-color: var(--ur_229);
+}
+.secondary_pink_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_229) 25%, white);
+}
+.secondary_pink_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_229) 50%, white);
+}
+.secondary_pink_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_229) 75%, white);
+}
+.secondary_pink_mid {
+	background-color: var(--ur_234);
+}
+.secondary_pink_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_234) 25%, white);
+}
+.secondary_pink_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_234) 50%, white);
+}
+.secondary_pink_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_234) 75%, white);
+}
+.secondary_pink_lt {
+	background-color: var(--ur_2395);
+}
+.secondary_pink_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_2395) 25%, white);
+}
+.secondary_pink_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_2395) 50%, white);
+}
+.secondary_pink_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_2395) 75%, white);
+}
+.secondary_red_dk {
+	background-color: var(--ur_188);
+}
+.secondary_red_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_188) 25%, white);
+}
+.secondary_red_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_188) 50%, white);
+}
+.secondary_red_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_188) 75%, white);
+}
+.secondary_red_mid {
+	background-color: var(--ur_186);
+}
+.secondary_red_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_186) 25%, white);
+}
+.secondary_red_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_186) 50%, white);
+}
+.secondary_red_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_186) 75%, white);
+}
+.secondary_red_lt {
+	background-color: var(--ur_198);
+}
+.secondary_red_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_198) 25%, white);
+}
+.secondary_red_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_198) 50%, white);
+}
+.secondary_red_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_198) 75%, white);
+}
+.secondary_yellow_dk {
+	background-color: var(--ur_153);
+}
+.secondary_yellow_dk_25 {
+	background-color: color-mix(in srgb, var(--ur_153) 25%, white);
+}
+.secondary_yellow_dk_50 {
+	background-color: color-mix(in srgb, var(--ur_153) 50%, white);
+}
+.secondary_yellow_dk_75 {
+	background-color: color-mix(in srgb, var(--ur_153) 75%, white);
+}
+.secondary_yellow_mid {
+	background-color: var(--ur_716);
+}
+.secondary_yellow_mid_25 {
+	background-color: color-mix(in srgb, var(--ur_716) 25%, white);
+}
+.secondary_yellow_mid_50 {
+	background-color: color-mix(in srgb, var(--ur_716) 50%, white);
+}
+.secondary_yellow_mid_75 {
+	background-color: color-mix(in srgb, var(--ur_716) 75%, white);
+}
+.secondary_yellow_lt {
+	background-color: var(--ur_124);
+}
+.secondary_yellow_lt_25 {
+	background-color: color-mix(in srgb, var(--ur_124) 25%, white);
+}
+.secondary_yellow_lt_50 {
+	background-color: color-mix(in srgb, var(--ur_124) 50%, white);
+}
+.secondary_yellow_lt_75 {
+	background-color: color-mix(in srgb, var(--ur_124) 75%, white);
+}
+/* ==========================================================================
+   Accessibility (WCAG 2.x AA, 4.5:1 for normal text)
+   Added 2026-12 by Joel Dapiawen
+   ========================================================================== */
+
+/* 1. Background colours: always set a readable text colour on top.
+      Every background below reaches at least 4.5:1 with this text colour,
+      in light AND dark mode (text no longer follows the page colour). */
+.primary_green,
+.primary_green_75,
+.primary_black,
+.primary_black_75,
+.secondary_blue_dk,
+.secondary_blue_dk_75,
+.secondary_violet_dk,
+.secondary_violet_dk_75,
+.secondary_violet_mid,
+.secondary_violet_mid_75,
+.secondary_pink_dk,
+.secondary_pink_dk_75,
+.secondary_pink_mid,
+.secondary_pink_mid_75,
+.secondary_pink_lt,
+.secondary_red_dk,
+.secondary_red_dk_75,
+.secondary_red_mid {
+    color: #fff;
+}
+
+.primary_green_50,
+.primary_green_25,
+.primary_gold,
+.primary_gold_75,
+.primary_gold_50,
+.primary_gold_25,
+.primary_black_50,
+.primary_black_25,
+.secondary_green_dk,
+.secondary_green_dk_75,
+.secondary_green_dk_50,
+.secondary_green_dk_25,
+.secondary_green_mid,
+.secondary_green_mid_75,
+.secondary_green_mid_50,
+.secondary_green_mid_25,
+.secondary_green_lt,
+.secondary_green_lt_75,
+.secondary_green_lt_50,
+.secondary_green_lt_25,
+.secondary_blue_dk_50,
+.secondary_blue_dk_25,
+.secondary_blue_mid,
+.secondary_blue_mid_75,
+.secondary_blue_mid_50,
+.secondary_blue_mid_25,
+.secondary_blue_lt,
+.secondary_blue_lt_75,
+.secondary_blue_lt_50,
+.secondary_blue_lt_25,
+.secondary_violet_dk_50,
+.secondary_violet_dk_25,
+.secondary_violet_mid_50,
+.secondary_violet_mid_25,
+.secondary_violet_lt,
+.secondary_violet_lt_75,
+.secondary_violet_lt_50,
+.secondary_violet_lt_25,
+.secondary_pink_dk_50,
+.secondary_pink_dk_25,
+.secondary_pink_mid_50,
+.secondary_pink_mid_25,
+.secondary_pink_lt_75,
+.secondary_pink_lt_50,
+.secondary_pink_lt_25,
+.secondary_red_dk_50,
+.secondary_red_dk_25,
+.secondary_red_mid_75,
+.secondary_red_mid_50,
+.secondary_red_mid_25,
+.secondary_red_lt,
+.secondary_red_lt_75,
+.secondary_red_lt_50,
+.secondary_red_lt_25,
+.secondary_yellow_dk,
+.secondary_yellow_dk_75,
+.secondary_yellow_dk_50,
+.secondary_yellow_dk_25,
+.secondary_yellow_mid,
+.secondary_yellow_mid_75,
+.secondary_yellow_mid_50,
+.secondary_yellow_mid_25,
+.secondary_yellow_lt,
+.secondary_yellow_lt_75,
+.secondary_yellow_lt_50,
+.secondary_yellow_lt_25 {
+    color: #000;
+}
+
+/* 2. Font colours in dark mode: lighten the dark brand colours so they
+      reach 4.5:1 on the dark page (#18191a) AND inside cards (#242526). */
+.ur-dark-mode .ur_green {
+    color: color-mix(in srgb, var(--ur_primary_green) 55%, white);   /* page 5.7, card 4.9 */
+}
+.ur-dark-mode .ur_black {
+    color: color-mix(in srgb, var(--ur_primary_black) 40%, white);   /* page 6.2, card 5.4 */
+}
+.ur-dark-mode .ur_blue_mid {
+    color: color-mix(in srgb, var(--ur_279) 70%, white);             /* page 6.0, card 5.2 */
+}
+.ur-dark-mode .ur_red_mid_75 {
+    color: color-mix(in srgb, var(--ur_186) 60%, white);             /* page 5.7, card 4.9 */
+}
+.ur-dark-mode .ur_violet_dk {
+    color: color-mix(in srgb, var(--ur_268) 55%, white);             /* page 5.8, card 5.1 */
+}
+/* 3. Pale text colours: darker in light mode so they reach 4.5:1 on white,
+      original colour in dark mode, where it already passes. */
+.ur_green_lt_50 {
+    color: color-mix(in srgb, var(--ur_360) 65%, black);
+}
+.ur_yellow_mid_50 {
+    color: color-mix(in srgb, var(--ur_122) 55%, black);
+}
+.ur_gold_50 {
+    color: color-mix(in srgb, var(--ur_primary_gold_50) 60%, black);
+}
+.ur_gold {
+    color: color-mix(in srgb, var(--ur_primary_gold) 55%, black);
+}
+.ur_black_25 {
+    color: #767676;
+}
+.ur-dark-mode .ur_green_lt_50 { color: var(--ur_360); }
+.ur-dark-mode .ur_yellow_mid_50 { color: var(--ur_122); }
+.ur-dark-mode .ur_gold_50 { color: var(--ur_primary_gold_50); }
+.ur-dark-mode .ur_gold { color: var(--ur_primary_gold); }
+.ur-dark-mode .ur_black_25 { color: #aaaaaa; }

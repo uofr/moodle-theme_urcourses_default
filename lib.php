@@ -47,6 +47,7 @@ function theme_urcourses_default_get_main_scss_content($theme) {
     $scss = theme_boost_union_get_main_scss_content(theme_config::load('boost_union'));
 
     // And add UR Courses's main SCSS file to the stack.
+    $scss .= file_get_contents($CFG->dirroot . '/theme/urcourses_default/scss/_ur_colors.scss');
     $scss .= file_get_contents($CFG->dirroot . '/theme/urcourses_default/scss/post.scss');
 
     return $scss;
